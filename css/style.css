@@ -1,0 +1,461 @@
+/* ========================================
+   DESIGN SYSTEM
+   ======================================== */
+
+:root {
+
+    /* Colours */
+
+    --color-background: #F3F0E8;
+    --color-surface: #FFFFFF;
+
+    --color-dark: #172622;
+    --color-dark-soft: #263833;
+
+    --color-text: #26312E;
+    --color-text-muted: #65716D;
+
+    --color-sage: #A8BBAF;
+    --color-sage-light: #DCE5DF;
+
+    --color-ochre: #C89445;
+    --color-ochre-light: #E2C28D;
+
+    --color-border: #D8DED9;
+
+
+    /* Typography */
+
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+
+    /* Layout */
+
+    --max-width: 1140px;
+
+
+    /* Spacing */
+
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2.5rem;
+    --space-xl: 4rem;
+    --space-xxl: 7rem;
+
+
+    /* Borders */
+
+    --radius-small: 6px;
+    --radius-medium: 12px;
+
+
+    /* Effects */
+
+    --shadow-soft: 0 8px 30px rgba(23, 38, 34, 0.08);
+
+}
+
+/* ========================================
+   RESET
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+html {
+    font-size: 18px;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-dark);
+}
+
+h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+}
+
+h2 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+}
+
+h3 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+p {
+    margin-bottom: var(--space-md);
+}
+
+a {
+    color: inherit;
+}
+
+/* ========================================
+   LAYOUT
+   ======================================== */
+
+.container {
+    width: min(100% - 3rem, var(--max-width));
+    margin-inline: auto;
+}
+
+section {
+    padding-block: var(--space-xxl);
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(243, 240, 232, 0.95);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(10px);
+}
+
+.main-nav {
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-lg);
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+
+    color: var(--color-dark);
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.nav-links a {
+    color: var(--color-text);
+    text-decoration: none;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-ochre);
+}
+
+@media (max-width: 800px) {
+
+    .main-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: var(--space-sm);
+    }
+
+    .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        gap: var(--space-md);
+    }
+
+    .nav-links a {
+        white-space: nowrap;
+    }
+
+}
+
+/* ========================================
+   HERO
+   ======================================== */
+
+#hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding-inline: max(3rem, calc((100% - var(--max-width)) / 2));
+
+    background: var(--color-dark);
+    color: var(--color-background);
+}
+
+#hero h1,
+#hero h2 {
+    color: var(--color-background);
+    max-width: 850px;
+    margin-bottom: var(--space-md);
+}
+
+#hero p {
+    max-width: 600px;
+    font-size: 1.2rem;
+    color: var(--color-sage-light);
+}
+
+#hero a {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+
+    background: var(--color-ochre);
+    color: var(--color-dark);
+
+    text-decoration: none;
+    font-weight: 700;
+
+    border-radius: var(--radius-small);
+    transition: background 0.2s ease;
+}
+
+#hero a:hover {
+    background: var(--color-ochre-light);
+}
+
+/* ========================================
+   PHILOSOPHY
+   ======================================== */
+
+#philosophy {
+    text-align: center;
+}
+
+#philosophy h2 {
+    max-width: 850px;
+    margin: 0 auto var(--space-md);
+}
+
+#philosophy p {
+    color: var(--color-text-muted);
+    font-size: 1.2rem;
+}
+
+/* ========================================
+   METHOD
+   ======================================== */
+
+#method {
+    background: var(--color-sage-light);
+}
+
+#method h2 {
+    margin-bottom: var(--space-xl);
+    text-align: center;
+}
+
+#method .container>div {
+    background: var(--color-surface);
+    padding: var(--space-lg);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-soft);
+}
+
+#method .container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+}
+
+#method h2 {
+    grid-column: 1 / -1;
+}
+
+#method h3 {
+    color: var(--color-ochre);
+    margin-bottom: var(--space-sm);
+}
+
+/* ========================================
+   WHO IT'S FOR
+   ======================================== */
+
+#for-you ul {
+    max-width: 750px;
+    margin-top: var(--space-lg);
+    padding-left: 1.5rem;
+}
+
+#for-you li {
+    padding-left: var(--space-xs);
+    margin-bottom: var(--space-sm);
+}
+
+#for-you li::marker {
+    color: var(--color-ochre);
+}
+
+/* ========================================
+   COACHING
+   ======================================== */
+
+#coaching {
+    background: var(--color-dark);
+    color: var(--color-background);
+}
+
+#coaching h2,
+#coaching h3 {
+    color: var(--color-background);
+}
+
+#coaching h2 {
+    margin-bottom: var(--space-xl);
+}
+
+#coaching .container>div {
+    margin-bottom: var(--space-lg);
+    padding: var(--space-lg);
+    border: 1px solid var(--color-dark-soft);
+    border-radius: var(--radius-medium);
+}
+
+#coaching p {
+    color: var(--color-sage-light);
+}
+
+/* ========================================
+   HOW IT WORKS
+   ======================================== */
+
+#how-it-works h2 {
+    margin-bottom: var(--space-xl);
+}
+
+#how-it-works ol {
+    padding-left: 2rem;
+}
+
+#how-it-works li {
+    padding-left: var(--space-sm);
+    margin-bottom: var(--space-lg);
+}
+
+#how-it-works li::marker {
+    color: var(--color-ochre);
+    font-weight: 700;
+}
+
+#how-it-works h3 {
+    margin-bottom: var(--space-xs);
+}
+
+#how-it-works p {
+    color: var(--color-text-muted);
+}
+
+/* ========================================
+   ABOUT
+   ======================================== */
+
+#about {
+    background: var(--color-sage-light);
+}
+
+#about ul {
+    padding-left: 1.5rem;
+    margin-top: var(--space-lg);
+}
+
+#about li {
+    margin-bottom: var(--space-sm);
+}
+
+#about li::marker {
+    color: var(--color-ochre);
+}
+
+/* ========================================
+   CONTACT
+   ======================================== */
+
+#contact {
+    text-align: center;
+    background: var(--color-dark);
+    color: var(--color-background);
+}
+
+#contact h2 {
+    color: var(--color-background);
+}
+
+#contact a {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+
+    background: var(--color-ochre);
+    color: var(--color-dark);
+
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: var(--radius-small);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 800px) {
+
+    section {
+        padding-block: var(--space-xl);
+    }
+
+    #method .container {
+        grid-template-columns: 1fr;
+    }
+
+    #hero {
+        min-height: 65vh;
+        padding-inline: 1.5rem;
+    }
+
+    #hero h1,
+    #hero h2 {
+        font-size: 2.8rem;
+    }
+
+}
