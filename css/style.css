@@ -362,11 +362,14 @@ section {
    ======================================== */
 
 #how-it-works h2 {
-    margin-bottom: var(--space-xl);
+    display: block;
+    margin-bottom: 50px !important;
+    padding-bottom: 20px;
 }
 
 #how-it-works ol {
     padding-left: 2rem;
+    margin-top: 0;
 }
 
 #how-it-works li {
@@ -385,6 +388,14 @@ section {
 
 #how-it-works p {
     color: var(--color-text-muted);
+}
+
+#how-it-works .steps-container {
+    margin-top: 3rem;
+}
+
+#how-it-works h2 {
+    margin-bottom: 0;
 }
 
 /* ========================================
@@ -467,5 +478,11 @@ section {
 
     #how-it-works {
         scroll-margin-top: 110px;
+    }
+}
+
+@media (max-width: 800px) {
+    section {
+        scroll-margin-top: 70px;
     }
 }
