@@ -459,3 +459,13 @@ section {
     }
 
 }
+
+@media (max-width: 800px) {
+    #how-it-works h2 {
+        margin-bottom: 2rem;
+    }
+
+    #how-it-works {
+        scroll-margin-top: 110px;
+    }
+}
