@@ -201,7 +201,7 @@ section {
     }
 
     .logo img {
-        height: 65px;
+        height: 75px;
     }
 
     .menu-toggle {
@@ -504,6 +504,6 @@ section {
 
 @media (max-width: 800px) {
     section {
-        scroll-margin-top: 120px;
+        scroll-margin-top: 75px;
     }
 }
