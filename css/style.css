@@ -141,7 +141,6 @@ section {
     position: sticky;
     top: 0;
     z-index: 1000;
-
     background: rgba(243, 240, 232, 0.95);
     border-bottom: 1px solid var(--color-border);
     backdrop-filter: blur(10px);
@@ -149,23 +148,17 @@ section {
 
 .main-nav {
     min-height: 76px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: var(--space-lg);
 }
 
-.logo {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 700;
-
-    color: var(--color-dark);
-    text-decoration: none;
-
-    white-space: nowrap;
+.logo img {
+    display: block;
+    height: 125px;
+    width: auto;
+    object-fit: contain;
 }
 
 .nav-links {
@@ -177,10 +170,8 @@ section {
 .nav-links a {
     color: var(--color-text);
     text-decoration: none;
-
     font-size: 0.95rem;
     font-weight: 600;
-
     transition: color 0.2s ease;
 }
 
@@ -188,22 +179,52 @@ section {
     color: var(--color-ochre);
 }
 
+/* Hamburger button - hidden on desktop */
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--color-dark);
+    cursor: pointer;
+}
+
+/* MOBILE NAVIGATION */
+
 @media (max-width: 800px) {
 
     .main-nav {
-        flex-direction: column;
-        align-items: flex-start;
-        padding-block: var(--space-sm);
+        min-height: 70px;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .logo img {
+        height: 48px;
+    }
+
+    .menu-toggle {
+        display: block;
     }
 
     .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
         width: 100%;
-        overflow-x: auto;
-        gap: var(--space-md);
+        padding: 1rem 1.5rem;
+        background: var(--color-background);
+        border-bottom: 1px solid var(--color-border);
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.2rem;
     }
 
-    .nav-links a {
-        white-space: nowrap;
+    .nav-links.active {
+        display: flex;
     }
 
 }

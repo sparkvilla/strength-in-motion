@@ -10,6 +10,29 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
+<script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+
+        const isOpen = navLinks.classList.contains('active');
+
+        menuToggle.setAttribute('aria-expanded', isOpen);
+        menuToggle.innerHTML = isOpen ? '&times;' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.innerHTML = '☰';
+        });
+    });
+</script>
+
+
 <body>
 
     <header class="site-header">
@@ -19,8 +42,12 @@
             <nav class="main-nav">
 
                 <a href="#hero" class="logo">
-                    Strength in Motion
+                    <img src="images/strength_in_motion_logo.png" alt="Strength in Motion">
                 </a>
+
+                <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+                    ☰
+                </button>
 
                 <div class="nav-links">
                     <a href="#philosophy">Philosophy</a>
