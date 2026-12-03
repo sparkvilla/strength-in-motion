@@ -10,27 +10,6 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<script>
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navLinks = document.querySelector('.nav-links');
-
-    menuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-
-        const isOpen = navLinks.classList.contains('active');
-
-        menuToggle.setAttribute('aria-expanded', isOpen);
-        menuToggle.innerHTML = isOpen ? '&times;' : '☰';
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.innerHTML = '☰';
-        });
-    });
-</script>
 
 
 <body>
@@ -246,6 +225,27 @@
 
     <!--    <script src="js/script.js"></script>  -->
 
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+
+            const isOpen = navLinks.classList.contains('active');
+
+            menuToggle.setAttribute('aria-expanded', isOpen);
+            menuToggle.innerHTML = isOpen ? '&times;' : '☰';
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.innerHTML = '☰';
+            });
+        });
+    </script>
 </body>
 
 </html>
