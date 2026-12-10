@@ -330,6 +330,40 @@ section {
     margin-bottom: var(--space-sm);
 }
 
+
+/* ========================================
+   MOVEMENT IN PRACTICE
+   ======================================== */
+
+#movement-practice {
+    background: var(--color-background);
+}
+
+#movement-practice .container {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: var(--space-xl);
+}
+
+.movement-image img {
+    display: block;
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-soft);
+}
+
+.movement-content h2 {
+    margin-bottom: var(--space-lg);
+}
+
+.movement-content p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+}
+
 /* ========================================
    WHO IT'S FOR
    ======================================== */
@@ -506,4 +540,18 @@ section {
     section {
         scroll-margin-top: 75px;
     }
+}
+
+@media (max-width: 800px) {
+
+    #movement-practice .container {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    .movement-image img {
+        height: auto;
+        max-height: 400px;
+    }
+
 }
